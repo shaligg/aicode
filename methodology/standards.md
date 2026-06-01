@@ -205,8 +205,12 @@ Read order inside project:
 1. `.workflow/RULES.md`
 2. `.workflow/docs/PRD.md`
 3. `.workflow/docs/ARCHITECTURE.md`
-4. `.workflow/features/*/design.md`
-5. `.workflow/features/*/tasks.md`
+
+Feature docs are conditional (do not read by default):
+
+- read `.workflow/features/*/design.md` and `.workflow/features/*/tasks.md`
+  only when user explicitly triggers workflow execution for a feature
+  (for example Workflow Selection or implement-next-task request).
 
 ---
 

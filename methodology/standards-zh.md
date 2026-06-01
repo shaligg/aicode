@@ -203,8 +203,12 @@ repo/
 1. `.workflow/RULES.md`
 2. `.workflow/docs/PRD.md`
 3. `.workflow/docs/ARCHITECTURE.md`
-4. `.workflow/features/*/design.md`
-5. `.workflow/features/*/tasks.md`
+
+Feature 文档为条件读取（默认不读）：
+
+- 仅在用户显式触发某个 feature 工作流执行时读取
+  `.workflow/features/*/design.md` 与 `.workflow/features/*/tasks.md`
+  （例如 Workflow Selection 或“实现下一个任务”请求）。
 
 ---
 

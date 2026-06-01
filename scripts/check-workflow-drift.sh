@@ -98,6 +98,7 @@ check_wf_init_contract() {
   require_contains "$wf_init_file" "Project AGENTS.md"
   require_contains "$wf_init_file" ".workflow/docs/PRD.md"
   require_contains "$wf_init_file" ".workflow/docs/ARCHITECTURE.md"
+  require_contains "$wf_init_file" "Only when user explicitly triggers feature workflow execution"
   require_contains "$wf_init_file" ".workflow/features/*/design.md"
   require_contains "$wf_init_file" ".workflow/features/*/tasks.md"
 }

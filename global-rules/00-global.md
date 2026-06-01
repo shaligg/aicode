@@ -5,8 +5,6 @@ When working in a repository read documentation in this order:
 1. .workflow/RULES.md
 2. .workflow/docs/PRD.md
 3. .workflow/docs/ARCHITECTURE.md
-4. .workflow/features/*/design.md
-5. .workflow/features/*/tasks.md
 
 Rules:
 
@@ -66,6 +64,18 @@ Workflow auto-selection policy:
 - Explicit `Workflow Selection: ...` from user overrides
   `.workflow/.workflow-level` for that request.
 - For normal conversation, no workflow selection is required.
+
+Feature document loading policy:
+
+- By default, do not read `.workflow/features/*` documents.
+- Read feature documents only when at least one is true:
+  - user explicitly sets `Workflow Selection: L1/L2/L3`
+  - user provides explicit feature path(s)
+  - user explicitly asks to continue workflow execution for a feature
+    (for example: implement next unfinished task)
+- When triggered, read in this order:
+  1. `.workflow/features/*/design.md`
+  2. `.workflow/features/*/tasks.md`
 
 Post-init prompt templates:
 
