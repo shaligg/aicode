@@ -12,6 +12,7 @@ Workflow mode: L3 System Design.
   - round-based validation policy
   - documentation budget (soft constraint)
   - code search policy
+  - code comment policy
 
 ## Required Artifacts Before Coding
 
@@ -26,6 +27,10 @@ Workflow mode: L3 System Design.
 - Keep task status in sync with completed work.
 - If `Reference code paths` are provided, treat them as first search scope.
 
+## Remote Safety
+
+Remote servers are read-only by default. Do not edit files or restart services unless explicitly requested.
+
 ## Repository Layout
 
 - Use current repository layout as source of truth.
@@ -35,5 +40,4 @@ Workflow mode: L3 System Design.
 ## Quality and Risk
 
 - Ensure architecture and PRD are consistent before implementation.
-- Add comments only where needed: explain business rules, edge cases, and non-obvious decisions; avoid trivial comments.
 - Track migration and rollback risks in design/tasks where needed.

@@ -14,6 +14,10 @@ Workflow mode: L1 Quick Task.
 - Add tests when behavior changes.
 - Stop after completion and summarize risk.
 
+## Remote Safety
+
+Remote servers are read-only by default. Do not edit files or restart services unless explicitly requested.
+
 ## Repository Layout
 
 - Use current repository layout as source of truth.

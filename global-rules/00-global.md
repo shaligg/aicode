@@ -116,6 +116,12 @@ Code search policy:
 - Prefer targeted search via `Reference code paths` and `rg`.
 - Avoid full-repo `find -exec` scans unless user explicitly requests broad scanning.
 
+Code comment policy:
+
+- Add comments for critical code paths, business rules, edge cases,
+  non-obvious decisions, state transitions, and failure handling.
+- Avoid trivial comments that only restate what the code already says.
+
 If `.workflow/features/*/design.md` contains a `Raw Input`
 section, extract it into structured requirement sections before
 writing tasks.

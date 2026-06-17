@@ -12,6 +12,7 @@ L2 is the default workflow for normal feature work.
   - round-based validation policy
   - documentation budget (soft constraint)
   - code search policy
+  - code comment policy
 
 ## L2-Specific Execution Rules
 
@@ -26,6 +27,10 @@ L2 is the default workflow for normal feature work.
 - Do not invent requirements not documented in project PRD, architecture, or feature design.
 - If `Reference code paths` are provided, treat them as first search scope.
 
+## Remote Safety
+
+Remote servers are read-only by default. Do not edit files or restart services unless explicitly requested.
+
 ## Repository Layout
 
 - Use current repository layout as source of truth.
@@ -36,5 +41,4 @@ L2 is the default workflow for normal feature work.
 
 - Follow project architecture.
 - Keep changes small, simple, and readable.
-- Add comments only where needed: explain business rules, edge cases, and non-obvious decisions; avoid trivial comments.
 - Add tests when task requires tests or behavior changes.
