@@ -77,6 +77,17 @@ Feature document loading policy:
   1. `.workflow/features/*/design.md`
   2. `.workflow/features/*/tasks.md`
 
+Feature preflight policy:
+
+- Before implementing L1/L2/L3 feature work, assess whether the feature
+  requirements, design, and tasks are consistent, executable, and compatible
+  with the current repository.
+- If documents are missing, conflicting, incomplete, or blocked by repository
+  mismatch, report the blocker first.
+- Do not invent missing requirements or start editing code until blockers are
+  resolved.
+- If no blocker exists, continue with the default next-unfinished-task mode.
+
 Post-init prompt templates:
 
 - Template generation details live in:
