@@ -29,11 +29,12 @@ Use these paths as source of truth:
 - `templates/workflows/l2/`
 - `templates/workflows/l3/`
 
-## Workflow Rule Source of Truth
+## Workflow Rule Sources
 
 For each workflow template (`l1/l2/l3`):
 
-- `RULES.md` is the single source of truth for workflow rules.
+- `RULES.md` defines workflow-level rules.
+- `GUARDRAILS.md` points to shared live project guardrails.
 
 Consistency check:
 
@@ -69,7 +70,9 @@ CLAUDE_CONFIG_DIR="$HOME/claude-model/.claude-codex" ./scripts/install-global-ru
 
 ## Install `wf-init` Command
 
-Install once (default target: `~/.local/bin/wf-init`):
+Install once (default target: `~/.local/bin/wf-init`).
+This also writes `AI_DEV_HOME` to your shell profile so initialized projects can
+reference live guardrails from this repository:
 
 ```bash
 ./scripts/install-wf-init.sh

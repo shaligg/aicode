@@ -221,8 +221,8 @@ Workflow initialization is optional.
 Only initialize when explicitly requested by user command:
 
 - `wf-init l1 --confirm`
-- `wf-init l2 --confirm`
-- `wf-init l3 --confirm`
+- `wf-init l2 --confirm <feature-name>`
+- `wf-init l3 --confirm <feature-name>`
 
 Safety rules:
 

@@ -29,6 +29,40 @@ mkdir -p "$bin_dir"
 ln -sf "$source_script" "$target"
 chmod +x "$source_script"
 
+shell_name="$(basename "${SHELL:-bash}")"
+profile="$HOME/.bashrc"
+if [[ "$shell_name" == "zsh" ]]; then
+  profile="$HOME/.zshrc"
+elif [[ "$shell_name" == "fish" ]]; then
+  profile="$HOME/.config/fish/config.fish"
+  mkdir -p "$(dirname "$profile")"
+fi
+
+touch "$profile"
+
+tmp_profile="$(mktemp)"
+awk '
+  /^# >>> ai-dev workflow >>>$/ { skip = 1; next }
+  /^# <<< ai-dev workflow <<<$/ { skip = 0; next }
+  skip != 1 { print }
+' "$profile" >"$tmp_profile"
+
+{
+  cat "$tmp_profile"
+  echo "# >>> ai-dev workflow >>>"
+  if [[ "$shell_name" == "fish" ]]; then
+    echo "set -gx AI_DEV_HOME \"$toolkit_root\""
+    echo "fish_add_path \"$bin_dir\""
+  else
+    echo "export AI_DEV_HOME=\"$toolkit_root\""
+    echo "export PATH=\"$bin_dir:\$PATH\""
+  fi
+  echo "# <<< ai-dev workflow <<<"
+} >"$profile"
+
+rm -f "$tmp_profile"
+
 echo "Installed wf-init to: $target"
-echo "If needed, add to PATH:"
-echo "export PATH=\"$bin_dir:\$PATH\""
+echo "Configured AI_DEV_HOME in: $profile"
+echo "AI_DEV_HOME=$toolkit_root"
+echo "Restart shell or source profile before using wf-init from PATH."

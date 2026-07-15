@@ -29,8 +29,8 @@ claude-codex
 
 ```bash
 wf-init l1 --confirm
-wf-init l2 --confirm
-wf-init l3 --confirm
+wf-init l2 --confirm <feature-name>
+wf-init l3 --confirm <feature-name>
 ```
 
 安全规则：
@@ -138,6 +138,8 @@ Effective now. Re-plan from current state.
 
 ## 8. 快速排障
 
-- 规则未生效：检查 `$CLAUDE_CONFIG_DIR/rules/*.md`。
-- 目录不对：确认当前仓库有 `.workflow/RULES.md`。
+- 工具级规则未生效：检查 `$CLAUDE_CONFIG_DIR/rules/*.md`。
+- 项目级规则未生效：确认 `.workflow/RULES.md` 和
+  `.workflow/GUARDRAILS.md` 存在，且 `AI_DEV_HOME` 指向本仓库。
+- 目录不对：确认当前仓库有 `.workflow/.workflow-level`。
 - 初始化失败：使用显式命令 `wf-init lX --confirm`。

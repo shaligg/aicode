@@ -86,7 +86,8 @@ ai-dev/global-rules/01-user-preferences.md
 
 Recommended content in `00-global.md`:
 
-- read order (`.workflow/RULES.md`, `PRD`, `ARCHITECTURE`, feature design/tasks)
+- read order (`.workflow/RULES.md`, `.workflow/GUARDRAILS.md`, `PRD`,
+  `ARCHITECTURE`, feature design/tasks)
 - workflow init policy (explicit commands only)
 - one-task-at-a-time rule
 
@@ -98,13 +99,15 @@ In each repository, include:
 
 ```text
 .workflow/RULES.md
+.workflow/GUARDRAILS.md
 .workflow/docs/PRD.md
 .workflow/docs/ARCHITECTURE.md
 .workflow/features/*/design.md
 .workflow/features/*/tasks.md
 ```
 
-`README.md` is for humans; AI rules belong in `.workflow/RULES.md`.
+`README.md` is for humans. AI workflow rules belong in `.workflow/RULES.md`;
+shared project guardrails are referenced through `.workflow/GUARDRAILS.md`.
 
 ---
 
@@ -118,25 +121,28 @@ Prepare workflow templates under:
 ~/ai-dev/templates/workflows/l3
 ```
 
-Install `wf-init` command once:
+Install `wf-init` command once. This also writes `AI_DEV_HOME` to your shell
+profile, so initialized projects can reference live guardrails from this
+repository:
 
 ```bash
 cd ~/ai-dev
 ./scripts/install-wf-init.sh
 ```
 
-If `~/.local/bin` is not in PATH:
+If the current shell has not reloaded the profile yet:
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
+export AI_DEV_HOME="$HOME/ai-dev"
 ```
 
 Use explicit init command:
 
 ```bash
 wf-init l1 --confirm
-wf-init l2 --confirm
-wf-init l3 --confirm
+wf-init l2 --confirm <feature-name>
+wf-init l3 --confirm <feature-name>
 ```
 
 Safety semantics:

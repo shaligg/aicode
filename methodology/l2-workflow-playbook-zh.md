@@ -23,7 +23,7 @@ claude-codex
 可选初始化（项目首次使用时）：
 
 ```bash
-wf-init l2 --confirm
+wf-init l2 --confirm <feature-name>
 ```
 
 ## 3. Claude 阶段（只做设计与任务）

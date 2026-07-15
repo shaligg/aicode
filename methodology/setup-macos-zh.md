@@ -86,7 +86,8 @@ ai-dev/global-rules/01-user-preferences.md
 
 `00-global.md` 推荐包含：
 
-- 文档读取顺序（`.workflow/RULES.md`、`PRD`、`ARCHITECTURE`、Feature 文档）
+- 文档读取顺序（`.workflow/RULES.md`、`.workflow/GUARDRAILS.md`、
+  `PRD`、`ARCHITECTURE`、Feature 文档）
 - 工作流初始化策略（仅显式命令）
 - 单次只实现一个任务
 
@@ -98,13 +99,15 @@ ai-dev/global-rules/01-user-preferences.md
 
 ```text
 .workflow/RULES.md
+.workflow/GUARDRAILS.md
 .workflow/docs/PRD.md
 .workflow/docs/ARCHITECTURE.md
 .workflow/features/*/design.md
 .workflow/features/*/tasks.md
 ```
 
-`README.md` 给人看，AI 规则应写在 `.workflow/RULES.md` 中。
+`README.md` 给人看。AI 工作流规则写在 `.workflow/RULES.md` 中；
+共享项目边界规则通过 `.workflow/GUARDRAILS.md` 引用。
 
 ---
 
@@ -118,25 +121,27 @@ ai-dev/global-rules/01-user-preferences.md
 ~/ai-dev/templates/workflows/l3
 ```
 
-先安装一次 `wf-init` 命令：
+先安装一次 `wf-init` 命令。该脚本也会把 `AI_DEV_HOME` 写入 shell 配置，
+让初始化后的项目可以引用本仓库中的实时 guardrails：
 
 ```bash
 cd ~/ai-dev
 ./scripts/install-wf-init.sh
 ```
 
-如果 `~/.local/bin` 不在 PATH 中：
+如果当前 shell 还没有重新加载配置：
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
+export AI_DEV_HOME="$HOME/ai-dev"
 ```
 
 使用显式初始化命令：
 
 ```bash
 wf-init l1 --confirm
-wf-init l2 --confirm
-wf-init l3 --confirm
+wf-init l2 --confirm <feature-name>
+wf-init l3 --confirm <feature-name>
 ```
 
 安全语义：

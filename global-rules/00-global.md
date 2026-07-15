@@ -3,8 +3,9 @@
 When working in a repository read documentation in this order:
 
 1. .workflow/RULES.md
-2. .workflow/docs/PRD.md
-3. .workflow/docs/ARCHITECTURE.md
+2. .workflow/GUARDRAILS.md
+3. .workflow/docs/PRD.md
+4. .workflow/docs/ARCHITECTURE.md
 
 Rules:
 
@@ -28,8 +29,8 @@ Workflow initialization policy:
 - Only initialize when the user sends an explicit command.
 - Valid forms:
   - wf-init l1 --confirm
-  - wf-init l2 --confirm
-  - wf-init l3 --confirm
+  - wf-init l2 --confirm <feature-name>
+  - wf-init l3 --confirm <feature-name>
 - Do not map ambiguous inputs like "1", "2", "3", "l1", "l2",
   or "l3" alone to initialization.
 - If command is ambiguous, continue normal conversation.
@@ -77,68 +78,9 @@ Feature document loading policy:
   1. `.workflow/features/*/design.md`
   2. `.workflow/features/*/tasks.md`
 
-Feature preflight policy:
-
-- Before implementing L1/L2/L3 feature work, assess whether the feature
-  requirements, design, and tasks are consistent, executable, and compatible
-  with the current repository.
-- If documents are missing, conflicting, incomplete, or blocked by repository
-  mismatch, report the blocker first.
-- Do not invent missing requirements or start editing code until blockers are
-  resolved.
-- If no blocker exists, continue with the default next-unfinished-task mode.
-
 Post-init prompt templates:
 
 - Template generation details live in:
   - `methodology/skills/post-init-template-skill.md`
 - Rule boundary:
   - after successful init, provide concise next-step template immediately.
-
-Default task execution mode:
-
-- Implement only the next unfinished task.
-- Complete one task per run, then stop.
-
-Override mode (explicit user request only):
-
-- If user explicitly requests "complete all tasks" for current
-  feature, implement tasks sequentially in order.
-- Continue until all tasks are done or blocked.
-- In override mode, update task checkboxes continuously.
-- Stop immediately on blocker or validation failure.
-
-Validation policy (default round-based):
-
-- Default: complete one run of task execution, then perform unified validation.
-- Unified validation includes applicable tests, static checks, and critical-path self-check.
-- If validation fails, stop and report failing checks.
-- Per-task validation is optional and used only if user explicitly requests it.
-
-Documentation budget policy (soft constraint):
-
-- Keep `design.md` and `tasks.md` concise.
-- Do not hard-fail on document length.
-- If content is long, output executable content first, then provide a compact summary
-  of key decisions, boundaries, and acceptance criteria.
-
-Code search policy:
-
-- Prefer targeted search via `Reference code paths` and `rg`.
-- Avoid full-repo `find -exec` scans unless user explicitly requests broad scanning.
-
-Code comment policy:
-
-- Add comments for critical code paths, business rules, edge cases,
-  non-obvious decisions, state transitions, and failure handling.
-- Avoid trivial comments that only restate what the code already says.
-
-If `.workflow/features/*/design.md` contains a `Raw Input`
-section, extract it into structured requirement sections before
-writing tasks.
-
-Do not invent requirements not defined in:
-
-- `.workflow/docs/PRD.md`
-- `.workflow/docs/ARCHITECTURE.md`
-- `.workflow/features/*/design.md`

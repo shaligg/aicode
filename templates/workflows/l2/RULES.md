@@ -5,31 +5,15 @@ L2 is the default workflow for normal feature work.
 ## Scope
 
 - This file defines L2-specific deltas.
-- Global rules remain source of truth for:
-  - workflow init and selection
-  - rule priority and doc read order
-  - default one-task mode and explicit complete-all override
-  - round-based validation policy
-  - documentation budget (soft constraint)
-  - code search policy
-  - code comment policy
+- Shared project guardrails live in `.workflow/GUARDRAILS.md`.
 
 ## L2-Specific Execution Rules
 
-- If `.workflow/features/*/design.md` contains `Raw Input`,
-  extract and rewrite it into structured requirement sections before writing
-  `tasks.md`.
-- During extraction, do not invent requirements not present in the raw input or project docs.
 - Task sizing target: each task modifies <= 4 files.
 - Task sizing target: each task <= 400 lines of code.
 - If a task exceeds target, split first; if cannot split, add a one-line reason in `tasks.md`.
 - Keep task checkboxes in sync with completed work.
-- Do not invent requirements not documented in project PRD, architecture, or feature design.
 - If `Reference code paths` are provided, treat them as first search scope.
-
-## Remote Safety
-
-Remote servers are read-only by default. Do not edit files or restart services unless explicitly requested.
 
 ## Repository Layout
 

@@ -8,8 +8,10 @@
 
 ### Raw Input (Optional)
 
-Paste original product/planning text.
-If non-empty, extract it into the sections below before writing tasks.
+Paste the original product/planning text here, even if it is rough or
+unstructured.
+Before writing tasks, extract only supported requirements into the sections
+below. Keep uncertainty as `TODO` and do not turn assumptions into facts.
 
 ### Background
 

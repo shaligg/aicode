@@ -9,7 +9,8 @@ Execute `wf-init` reliably and verify activation marker correctly.
 ## Inputs
 
 - Level: `l1`, `l2`, or `l3`
-- Optional target directory
+- Feature name: required for `l2` and `l3`
+- Optional target directory via `--target <target_dir>`
 
 ## Execution Playbook
 
@@ -17,8 +18,10 @@ Execute `wf-init` reliably and verify activation marker correctly.
    - prefer `command -v wf-init`
    - fallback: `~/claude-model/bin/wf-init`
 2. Execute:
-   - with target: `<wf-init-bin> lX --confirm <target_dir>`
-   - without target: `<wf-init-bin> lX --confirm`
+   - L1: `<wf-init-bin> l1 --confirm`
+   - L1 with target: `<wf-init-bin> l1 --confirm --target <target_dir>`
+   - L2/L3: `<wf-init-bin> lX --confirm <feature_name>`
+   - L2/L3 with target: `<wf-init-bin> lX --confirm <feature_name> --target <target_dir>`
 3. Never emulate init by manual file write (for example `echo > .workflow-level`).
 
 ## Verification Playbook

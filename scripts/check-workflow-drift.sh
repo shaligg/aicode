@@ -54,7 +54,7 @@ check_level_rules() {
   fi
 
   require_contains "$rules_file" "$expected_delta"
-  require_contains "$rules_file" "Global rules remain source of truth for:"
+  require_contains "$rules_file" 'Shared project guardrails live in `.workflow/GUARDRAILS.md`.'
 
   while IFS= read -r forbidden; do
     if [ -n "$forbidden" ]; then
@@ -75,6 +75,7 @@ check_l1_rules() {
   require_file "$rules_file"
   require_contains "$rules_file" "# Workflow Rules (L1)"
   require_contains "$rules_file" "Workflow mode: L1 Quick Task."
+  require_contains "$rules_file" 'Shared project guardrails live in `.workflow/GUARDRAILS.md`.'
 }
 
 check_templates() {
@@ -88,14 +89,29 @@ check_templates() {
   require_contains "$l3_design" "$agent_context_line"
 
   require_contains "$l2_tasks" "files:"
+  require_contains "$l2_tasks" 'Follow `.workflow/RULES.md`.'
   require_contains "$l2_tasks" "tests:"
   require_contains "$l3_tasks" "files:"
+  require_contains "$l3_tasks" 'Follow `.workflow/RULES.md`.'
   require_contains "$l3_tasks" "tests:"
+}
+
+check_common_guardrails() {
+  local guardrails_file="$REPO_ROOT/templates/workflows/common/GUARDRAILS.md"
+  require_file "$guardrails_file"
+  require_contains "$guardrails_file" "## Task Execution"
+  require_contains "$guardrails_file" "## Validation"
+  require_contains "$guardrails_file" "## Documentation Budget"
+  require_contains "$guardrails_file" "## Code Search"
+  require_contains "$guardrails_file" "## Data Compatibility"
+  require_contains "$guardrails_file" "## Code Comments"
+  require_contains "$guardrails_file" "## Remote Safety"
 }
 
 check_wf_init_contract() {
   local wf_init_file="$REPO_ROOT/scripts/wf-init.sh"
   require_contains "$wf_init_file" "Project AGENTS.md"
+  require_contains "$wf_init_file" ".workflow/GUARDRAILS.md"
   require_contains "$wf_init_file" ".workflow/docs/PRD.md"
   require_contains "$wf_init_file" ".workflow/docs/ARCHITECTURE.md"
   require_contains "$wf_init_file" "Only when user explicitly triggers feature workflow execution"
@@ -104,6 +120,8 @@ check_wf_init_contract() {
 }
 
 check_required_layout() {
+  require_file "$REPO_ROOT/templates/workflows/common/GUARDRAILS.md"
+
   require_file "$REPO_ROOT/templates/workflows/l1/README.md"
   require_file "$REPO_ROOT/templates/workflows/l1/RULES.md"
   require_file "$REPO_ROOT/templates/workflows/l2/README.md"
@@ -127,6 +145,7 @@ check_l1_rules
 check_level_rules "l2"
 check_level_rules "l3"
 check_templates
+check_common_guardrails
 check_wf_init_contract
 check_required_layout
 

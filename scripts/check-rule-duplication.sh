@@ -48,12 +48,6 @@ done <<'EOF'
 Workflow initialization policy:
 Command execution and verification policy:
 Workflow auto-selection policy:
-Default task execution mode:
-Override mode (explicit user request only):
-Validation policy (default round-based):
-Documentation budget policy (soft constraint):
-Code search policy:
-Code comment policy:
 EOF
 
 if [ "$failures" -ne 0 ]; then

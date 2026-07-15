@@ -5,14 +5,7 @@ Workflow mode: L3 System Design.
 ## Scope
 
 - This file defines L3-specific deltas.
-- Global rules remain source of truth for:
-  - workflow init and selection
-  - rule priority and doc read order
-  - default one-task mode and explicit complete-all override
-  - round-based validation policy
-  - documentation budget (soft constraint)
-  - code search policy
-  - code comment policy
+- Shared project guardrails live in `.workflow/GUARDRAILS.md`.
 
 ## Required Artifacts Before Coding
 
@@ -26,10 +19,6 @@ Workflow mode: L3 System Design.
 - Confirm large-scope objective first.
 - Keep task status in sync with completed work.
 - If `Reference code paths` are provided, treat them as first search scope.
-
-## Remote Safety
-
-Remote servers are read-only by default. Do not edit files or restart services unless explicitly requested.
 
 ## Repository Layout
 

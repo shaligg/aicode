@@ -219,8 +219,8 @@ Feature 文档为条件读取（默认不读）：
 仅在用户显式命令时执行：
 
 - `wf-init l1 --confirm`
-- `wf-init l2 --confirm`
-- `wf-init l3 --confirm`
+- `wf-init l2 --confirm <feature-name>`
+- `wf-init l3 --confirm <feature-name>`
 
 安全规则：
 

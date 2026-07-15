@@ -29,8 +29,8 @@ Initialize only when current directory is not prepared.
 
 ```bash
 wf-init l1 --confirm
-wf-init l2 --confirm
-wf-init l3 --confirm
+wf-init l2 --confirm <feature-name>
+wf-init l3 --confirm <feature-name>
 ```
 
 Safety:
@@ -138,6 +138,8 @@ Recommended:
 
 ## 8. Fast Troubleshooting
 
-- Rules not applied: check `$CLAUDE_CONFIG_DIR/rules/*.md`.
-- Wrong directory: ensure `.workflow/RULES.md` exists in current repo.
+- Tool-level rules not applied: check `$CLAUDE_CONFIG_DIR/rules/*.md`.
+- Project rules not applied: ensure `.workflow/RULES.md` and
+  `.workflow/GUARDRAILS.md` exist, and `AI_DEV_HOME` points to this repository.
+- Wrong directory: ensure `.workflow/.workflow-level` exists in current repo.
 - Init failed: use explicit `wf-init lX --confirm`.
