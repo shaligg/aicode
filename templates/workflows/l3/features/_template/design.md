@@ -8,6 +8,15 @@
 
 <system-level goal and expected impact>
 
+## Requirements
+
+### Raw Input (Optional)
+
+Paste the original product/planning text here, even if it is rough or
+unstructured.
+Before writing tasks, extract only supported requirements into the sections
+below. Keep uncertainty as `TODO` and do not turn assumptions into facts.
+
 ## Context
 
 Read and follow: .workflow/RULES.md, .workflow/docs/ARCHITECTURE.md.

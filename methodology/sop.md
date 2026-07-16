@@ -11,6 +11,12 @@ cd ~/ai-dev
 
 If needed, add `~/.local/bin` to PATH first.
 
+Sync latest rules into an existing initialized project when needed:
+
+```bash
+wf-sync-rules
+```
+
 ## 1. Start Session
 
 ```bash
@@ -139,7 +145,7 @@ Recommended:
 ## 8. Fast Troubleshooting
 
 - Tool-level rules not applied: check `$CLAUDE_CONFIG_DIR/rules/*.md`.
-- Project rules not applied: ensure `.workflow/RULES.md` and
-  `.workflow/GUARDRAILS.md` exist, and `AI_DEV_HOME` points to this repository.
+- Project rules not applied: ensure `.workflow/RULES.md` exists and
+  `AI_DEV_HOME` points to this repository.
 - Wrong directory: ensure `.workflow/.workflow-level` exists in current repo.
 - Init failed: use explicit `wf-init lX --confirm`.

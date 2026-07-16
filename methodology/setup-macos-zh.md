@@ -86,8 +86,7 @@ ai-dev/global-rules/01-user-preferences.md
 
 `00-global.md` 推荐包含：
 
-- 文档读取顺序（`.workflow/RULES.md`、`.workflow/GUARDRAILS.md`、
-  `PRD`、`ARCHITECTURE`、Feature 文档）
+- 文档读取顺序（`.workflow/RULES.md`、`PRD`、`ARCHITECTURE`、Feature 文档）
 - 工作流初始化策略（仅显式命令）
 - 单次只实现一个任务
 
@@ -99,15 +98,14 @@ ai-dev/global-rules/01-user-preferences.md
 
 ```text
 .workflow/RULES.md
-.workflow/GUARDRAILS.md
 .workflow/docs/PRD.md
 .workflow/docs/ARCHITECTURE.md
 .workflow/features/*/design.md
 .workflow/features/*/tasks.md
 ```
 
-`README.md` 给人看。AI 工作流规则写在 `.workflow/RULES.md` 中；
-共享项目边界规则通过 `.workflow/GUARDRAILS.md` 引用。
+`README.md` 给人看。AI 工作流规则和实现边界规则都写在
+`.workflow/RULES.md` 中。
 
 ---
 
@@ -122,7 +120,7 @@ ai-dev/global-rules/01-user-preferences.md
 ```
 
 先安装一次 `wf-init` 命令。该脚本也会把 `AI_DEV_HOME` 写入 shell 配置，
-让初始化后的项目可以引用本仓库中的实时 guardrails：
+让 `wf-init` 在换电脑或移动目录后仍能定位本仓库模板：
 
 ```bash
 cd ~/ai-dev
@@ -142,6 +140,12 @@ export AI_DEV_HOME="$HOME/ai-dev"
 wf-init l1 --confirm
 wf-init l2 --confirm <feature-name>
 wf-init l3 --confirm <feature-name>
+```
+
+已有初始化项目需要最新规则时：
+
+```bash
+wf-sync-rules
 ```
 
 安全语义：

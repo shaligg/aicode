@@ -33,8 +33,7 @@
 
 对于每个工作流模板（`l1/l2/l3`）：
 
-- `RULES.md` 定义工作流级别规则。
-- `GUARDRAILS.md` 指向共享的实时项目边界规则。
+- `RULES.md` 是唯一项目规则入口，包含工作流级别规则和实现边界规则。
 
 一致性检查：
 
@@ -71,8 +70,8 @@ CLAUDE_CONFIG_DIR="$HOME/claude-model/.claude-codex" ./scripts/install-global-ru
 ## 安装 `wf-init` 命令
 
 首次安装（默认安装到 `~/.local/bin/wf-init`）。该脚本也会把
-`AI_DEV_HOME` 写入 shell 配置，让初始化后的项目可以引用本仓库中的实时
-guardrails：
+`AI_DEV_HOME` 写入 shell 配置，让 `wf-init` 在换电脑或移动目录后仍能定位
+本仓库模板：
 
 ```bash
 ./scripts/install-wf-init.sh
@@ -82,6 +81,12 @@ guardrails：
 
 ```bash
 ./scripts/install-wf-init.sh "$HOME/bin"
+```
+
+把最新工作流规则同步到已有项目：
+
+```bash
+wf-sync-rules
 ```
 
 ## 安装 `claude-codex` 封装命令

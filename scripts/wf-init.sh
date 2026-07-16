@@ -12,8 +12,8 @@ Initializes repository with workflow template files.
 Behavior is non-destructive: existing files are not overwritten.
 Default target_dir is "$PWD/.workflow".
 Writes/updates <target_dir>/.workflow-level.
-If target_dir basename is ".workflow", creates project-root AGENTS.md
-when missing (non-destructive).
+If target_dir basename is ".workflow", creates project-root AGENTS.md when
+missing (non-destructive).
 For l2/l3, feature-name is required and creates the named feature directory
 when it does not already exist.
 EOF
@@ -139,7 +139,6 @@ else
   toolkit_root="$(cd "$script_dir/.." && pwd)"
 fi
 template_dir="$toolkit_root/templates/workflows/$level"
-live_guardrails="$toolkit_root/templates/workflows/common/GUARDRAILS.md"
 repo_dir="$(pwd)"
 
 if [ -z "$target_dir" ]; then
@@ -151,14 +150,8 @@ if [ ! -d "$template_dir" ]; then
   exit 1
 fi
 
-if [ ! -f "$live_guardrails" ]; then
-  echo "Missing live guardrails file: $live_guardrails"
-  exit 1
-fi
-
 created=0
 skipped=0
-guardrails_status="not-applicable"
 project_agents_status="not-applicable"
 auto_feature_status="not-applicable"
 
@@ -186,24 +179,6 @@ done < <(find "$template_dir" -type f)
 
 printf '%s\n' "$level" > "$target_dir/.workflow-level"
 
-guardrails_file="$target_dir/GUARDRAILS.md"
-if [ -e "$guardrails_file" ]; then
-  skipped=$((skipped + 1))
-  guardrails_status="skipped-existing ($guardrails_file)"
-else
-  cat >"$guardrails_file" <<EOF
-# Live Project Guardrails
-
-Read and follow the live guardrails file:
-
-$live_guardrails
-
-If this file is inaccessible, stop and report it. Do not continue with stale or guessed rules.
-EOF
-  created=$((created + 1))
-  guardrails_status="created ($guardrails_file -> $live_guardrails)"
-fi
-
 if [ "$(basename "$target_dir")" = ".workflow" ]; then
   project_root="$(cd "$target_dir/.." && pwd)"
   project_agents_file="$project_root/AGENTS.md"
@@ -216,15 +191,14 @@ if [ "$(basename "$target_dir")" = ".workflow" ]; then
 Before implementation, read and follow:
 
 1. `.workflow/RULES.md`
-2. `.workflow/GUARDRAILS.md`
-3. `.workflow/docs/PRD.md`
-4. `.workflow/docs/ARCHITECTURE.md`
+2. `.workflow/docs/PRD.md`
+3. `.workflow/docs/ARCHITECTURE.md`
 
 Only when user explicitly triggers feature workflow execution,
 then read:
 
-5. `.workflow/features/*/design.md`
-6. `.workflow/features/*/tasks.md`
+4. `.workflow/features/*/design.md`
+5. `.workflow/features/*/tasks.md`
 EOF
     project_agents_status="created ($project_agents_file)"
   fi
@@ -257,6 +231,5 @@ echo "Target directory: $target_dir"
 echo "Created files: $created"
 echo "Skipped existing files: $skipped"
 echo ".workflow-level updated to: $level (in $target_dir)"
-echo "Guardrails pointer: $guardrails_status"
 echo "Project AGENTS.md: $project_agents_status"
 echo "Feature directory: $auto_feature_status"

@@ -3,9 +3,8 @@
 When working in a repository read documentation in this order:
 
 1. .workflow/RULES.md
-2. .workflow/GUARDRAILS.md
-3. .workflow/docs/PRD.md
-4. .workflow/docs/ARCHITECTURE.md
+2. .workflow/docs/PRD.md
+3. .workflow/docs/ARCHITECTURE.md
 
 Rules:
 

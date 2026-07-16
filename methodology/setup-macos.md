@@ -86,8 +86,7 @@ ai-dev/global-rules/01-user-preferences.md
 
 Recommended content in `00-global.md`:
 
-- read order (`.workflow/RULES.md`, `.workflow/GUARDRAILS.md`, `PRD`,
-  `ARCHITECTURE`, feature design/tasks)
+- read order (`.workflow/RULES.md`, `PRD`, `ARCHITECTURE`, feature design/tasks)
 - workflow init policy (explicit commands only)
 - one-task-at-a-time rule
 
@@ -99,15 +98,14 @@ In each repository, include:
 
 ```text
 .workflow/RULES.md
-.workflow/GUARDRAILS.md
 .workflow/docs/PRD.md
 .workflow/docs/ARCHITECTURE.md
 .workflow/features/*/design.md
 .workflow/features/*/tasks.md
 ```
 
-`README.md` is for humans. AI workflow rules belong in `.workflow/RULES.md`;
-shared project guardrails are referenced through `.workflow/GUARDRAILS.md`.
+`README.md` is for humans. AI workflow rules and implementation guardrails
+belong in `.workflow/RULES.md`.
 
 ---
 
@@ -122,8 +120,8 @@ Prepare workflow templates under:
 ```
 
 Install `wf-init` command once. This also writes `AI_DEV_HOME` to your shell
-profile, so initialized projects can reference live guardrails from this
-repository:
+profile, so `wf-init` can locate this repository as the template source after
+moving machines or directories:
 
 ```bash
 cd ~/ai-dev
@@ -143,6 +141,12 @@ Use explicit init command:
 wf-init l1 --confirm
 wf-init l2 --confirm <feature-name>
 wf-init l3 --confirm <feature-name>
+```
+
+When an existing initialized project needs the latest rules:
+
+```bash
+wf-sync-rules
 ```
 
 Safety semantics:

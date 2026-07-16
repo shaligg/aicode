@@ -48,13 +48,20 @@ check_level_rules() {
   local expected_delta=""
 
   if [ "$level" = "l2" ]; then
-    expected_delta="This file defines L2-specific deltas."
+    expected_delta="Use L2 for normal feature development."
   else
-    expected_delta="This file defines L3-specific deltas."
+    expected_delta="Use L3 for large, architecture-impacting changes."
   fi
 
   require_contains "$rules_file" "$expected_delta"
-  require_contains "$rules_file" 'Shared project guardrails live in `.workflow/GUARDRAILS.md`.'
+  require_contains "$rules_file" "## Feature Preflight"
+  require_contains "$rules_file" "## Task Execution"
+  require_contains "$rules_file" "## Validation"
+  require_contains "$rules_file" "## Documentation Budget"
+  require_contains "$rules_file" "## Code Search"
+  require_contains "$rules_file" "## Data Compatibility"
+  require_contains "$rules_file" "## Code Comments"
+  require_contains "$rules_file" "## Remote Safety"
 
   while IFS= read -r forbidden; do
     if [ -n "$forbidden" ]; then
@@ -75,7 +82,14 @@ check_l1_rules() {
   require_file "$rules_file"
   require_contains "$rules_file" "# Workflow Rules (L1)"
   require_contains "$rules_file" "Workflow mode: L1 Quick Task."
-  require_contains "$rules_file" 'Shared project guardrails live in `.workflow/GUARDRAILS.md`.'
+  require_contains "$rules_file" "## Feature Preflight"
+  require_contains "$rules_file" "## Task Execution"
+  require_contains "$rules_file" "## Validation"
+  require_contains "$rules_file" "## Documentation Budget"
+  require_contains "$rules_file" "## Code Search"
+  require_contains "$rules_file" "## Data Compatibility"
+  require_contains "$rules_file" "## Code Comments"
+  require_contains "$rules_file" "## Remote Safety"
 }
 
 check_templates() {
@@ -96,22 +110,9 @@ check_templates() {
   require_contains "$l3_tasks" "tests:"
 }
 
-check_common_guardrails() {
-  local guardrails_file="$REPO_ROOT/templates/workflows/common/GUARDRAILS.md"
-  require_file "$guardrails_file"
-  require_contains "$guardrails_file" "## Task Execution"
-  require_contains "$guardrails_file" "## Validation"
-  require_contains "$guardrails_file" "## Documentation Budget"
-  require_contains "$guardrails_file" "## Code Search"
-  require_contains "$guardrails_file" "## Data Compatibility"
-  require_contains "$guardrails_file" "## Code Comments"
-  require_contains "$guardrails_file" "## Remote Safety"
-}
-
 check_wf_init_contract() {
   local wf_init_file="$REPO_ROOT/scripts/wf-init.sh"
   require_contains "$wf_init_file" "Project AGENTS.md"
-  require_contains "$wf_init_file" ".workflow/GUARDRAILS.md"
   require_contains "$wf_init_file" ".workflow/docs/PRD.md"
   require_contains "$wf_init_file" ".workflow/docs/ARCHITECTURE.md"
   require_contains "$wf_init_file" "Only when user explicitly triggers feature workflow execution"
@@ -119,9 +120,16 @@ check_wf_init_contract() {
   require_contains "$wf_init_file" ".workflow/features/*/tasks.md"
 }
 
-check_required_layout() {
-  require_file "$REPO_ROOT/templates/workflows/common/GUARDRAILS.md"
+check_wf_sync_rules_contract() {
+  local wf_sync_file="$REPO_ROOT/scripts/wf-sync-rules.sh"
+  require_file "$wf_sync_file"
+  require_contains "$wf_sync_file" ".workflow-level"
+  require_contains "$wf_sync_file" 'templates/workflows/$level/RULES.md'
+  require_contains "$wf_sync_file" 'backup="$target_rules.bak.$(date +%Y%m%d%H%M%S)"'
+  require_contains "$wf_sync_file" "Only RULES.md is updated"
+}
 
+check_required_layout() {
   require_file "$REPO_ROOT/templates/workflows/l1/README.md"
   require_file "$REPO_ROOT/templates/workflows/l1/RULES.md"
   require_file "$REPO_ROOT/templates/workflows/l2/README.md"
@@ -139,14 +147,15 @@ check_required_layout() {
 
   require_file "$REPO_ROOT/templates/workflows/l2/scripts/create-feature.sh"
   require_file "$REPO_ROOT/templates/workflows/l3/scripts/create-feature.sh"
+  require_file "$REPO_ROOT/scripts/wf-sync-rules.sh"
 }
 
 check_l1_rules
 check_level_rules "l2"
 check_level_rules "l3"
 check_templates
-check_common_guardrails
 check_wf_init_contract
+check_wf_sync_rules_contract
 check_required_layout
 
 if [ "$failures" -ne 0 ]; then

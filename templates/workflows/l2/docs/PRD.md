@@ -10,8 +10,7 @@ Use this file for:
 
 Per independent feature, maintain:
 
-- `.workflow/features/<id>-<name>/design.md` (feature-level requirements + design)
-- `.workflow/features/<id>-<name>/design.md`
+- `.workflow/features/<id>-<name>/design.md` (requirements + design)
 - `.workflow/features/<id>-<name>/tasks.md`
 
 ## Project Goal

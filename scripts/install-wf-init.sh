@@ -17,17 +17,26 @@ resolve_script_dir() {
 script_dir="$(resolve_script_dir)"
 toolkit_root="$(cd "$script_dir/.." && pwd)"
 source_script="$toolkit_root/scripts/wf-init.sh"
+source_sync_script="$toolkit_root/scripts/wf-sync-rules.sh"
 bin_dir="${1:-$HOME/.local/bin}"
 target="$bin_dir/wf-init"
+sync_target="$bin_dir/wf-sync-rules"
 
 if [ ! -f "$source_script" ]; then
   echo "Missing source script: $source_script"
   exit 1
 fi
 
+if [ ! -f "$source_sync_script" ]; then
+  echo "Missing source script: $source_sync_script"
+  exit 1
+fi
+
 mkdir -p "$bin_dir"
 ln -sf "$source_script" "$target"
+ln -sf "$source_sync_script" "$sync_target"
 chmod +x "$source_script"
+chmod +x "$source_sync_script"
 
 shell_name="$(basename "${SHELL:-bash}")"
 profile="$HOME/.bashrc"
@@ -63,6 +72,7 @@ awk '
 rm -f "$tmp_profile"
 
 echo "Installed wf-init to: $target"
+echo "Installed wf-sync-rules to: $sync_target"
 echo "Configured AI_DEV_HOME in: $profile"
 echo "AI_DEV_HOME=$toolkit_root"
 echo "Restart shell or source profile before using wf-init from PATH."

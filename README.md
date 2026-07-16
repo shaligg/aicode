@@ -33,8 +33,8 @@ Use these paths as source of truth:
 
 For each workflow template (`l1/l2/l3`):
 
-- `RULES.md` defines workflow-level rules.
-- `GUARDRAILS.md` points to shared live project guardrails.
+- `RULES.md` is the single project rule entry for workflow-level rules and
+  implementation guardrails.
 
 Consistency check:
 
@@ -71,8 +71,8 @@ CLAUDE_CONFIG_DIR="$HOME/claude-model/.claude-codex" ./scripts/install-global-ru
 ## Install `wf-init` Command
 
 Install once (default target: `~/.local/bin/wf-init`).
-This also writes `AI_DEV_HOME` to your shell profile so initialized projects can
-reference live guardrails from this repository:
+This also writes `AI_DEV_HOME` to your shell profile so `wf-init` can locate
+this repository as the template source after moving machines or directories:
 
 ```bash
 ./scripts/install-wf-init.sh
@@ -82,6 +82,12 @@ Install to custom bin directory:
 
 ```bash
 ./scripts/install-wf-init.sh "$HOME/bin"
+```
+
+Sync latest workflow rules into an existing project:
+
+```bash
+wf-sync-rules
 ```
 
 ## Install `claude-codex` Wrapper

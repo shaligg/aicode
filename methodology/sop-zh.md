@@ -11,6 +11,12 @@ cd ~/ai-dev
 
 如有需要，先把 `~/.local/bin` 加到 PATH。
 
+已有项目需要最新规则时，执行：
+
+```bash
+wf-sync-rules
+```
+
 ## 1. 启动会话
 
 ```bash
@@ -139,7 +145,7 @@ Effective now. Re-plan from current state.
 ## 8. 快速排障
 
 - 工具级规则未生效：检查 `$CLAUDE_CONFIG_DIR/rules/*.md`。
-- 项目级规则未生效：确认 `.workflow/RULES.md` 和
-  `.workflow/GUARDRAILS.md` 存在，且 `AI_DEV_HOME` 指向本仓库。
+- 项目级规则未生效：确认 `.workflow/RULES.md` 存在，且 `AI_DEV_HOME`
+  指向本仓库。
 - 目录不对：确认当前仓库有 `.workflow/.workflow-level`。
 - 初始化失败：使用显式命令 `wf-init lX --confirm`。
