@@ -31,6 +31,15 @@ Workflow mode: L3 System Design.
 - Ensure architecture and PRD are consistent before implementation.
 - Track migration and rollback risks in design/tasks where needed.
 
+## Design Generation
+
+- When generating or updating `design.md`, check the raw request against the
+  structured requirements, PRD, architecture, and design sections.
+- Report omissions, contradictions, ambiguous points, and repository mismatches
+  before finalizing tasks.
+- Do not silently resolve conflicts or invent missing requirements. Record
+  unresolved items as `TODO`.
+
 ## Feature Preflight
 
 - Before implementation, assess whether the request, design requirements, and

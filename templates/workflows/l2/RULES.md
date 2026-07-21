@@ -27,6 +27,15 @@ L2 is the default workflow for normal feature work.
 - Keep changes small, simple, and readable.
 - Add tests when task requires tests or behavior changes.
 
+## Design Generation
+
+- When generating or updating `design.md`, check the raw request against the
+  structured requirements and design sections.
+- Report omissions, contradictions, ambiguous points, and repository mismatches
+  before finalizing tasks.
+- Do not silently resolve conflicts or invent missing requirements. Record
+  unresolved items as `TODO`.
+
 ## Feature Preflight
 
 - Before implementation, assess whether the request, design requirements, and

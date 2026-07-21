@@ -55,6 +55,7 @@ check_level_rules() {
 
   require_contains "$rules_file" "$expected_delta"
   require_contains "$rules_file" "## Feature Preflight"
+  require_contains "$rules_file" "## Design Generation"
   require_contains "$rules_file" "## Task Execution"
   require_contains "$rules_file" "## Validation"
   require_contains "$rules_file" "## Documentation Budget"
@@ -101,6 +102,8 @@ check_templates() {
 
   require_contains "$l2_design" "$agent_context_line"
   require_contains "$l3_design" "$agent_context_line"
+  require_contains "$l2_design" "### Completeness / Conflict Check"
+  require_contains "$l3_design" "### Completeness / Conflict Check"
 
   require_contains "$l2_tasks" "files:"
   require_contains "$l2_tasks" 'Follow `.workflow/RULES.md`.'

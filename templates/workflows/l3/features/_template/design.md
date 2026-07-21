@@ -17,6 +17,13 @@ unstructured.
 Before writing tasks, extract only supported requirements into the sections
 below. Keep uncertainty as `TODO` and do not turn assumptions into facts.
 
+### Completeness / Conflict Check
+
+- Coverage: <confirm Raw Input is covered, or list omitted items>
+- Conflicts: <list contradictions, or "None known">
+- Ambiguity / TODO: <list unclear points that require confirmation>
+- Repository fit: <note incompatible assumptions, or "No blocker known">
+
 ## Context
 
 Read and follow: .workflow/RULES.md, .workflow/docs/ARCHITECTURE.md.
