@@ -39,6 +39,8 @@ Workflow mode: L3 System Design.
   before finalizing tasks.
 - Do not silently resolve conflicts or invent missing requirements. Record
   unresolved items as `TODO`.
+- Do not add a permanent check-report section to `design.md`; put unresolved
+  items into `Risks` or `Open Questions`.
 
 ## Feature Preflight
 

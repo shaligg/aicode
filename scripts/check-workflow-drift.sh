@@ -102,8 +102,6 @@ check_templates() {
 
   require_contains "$l2_design" "$agent_context_line"
   require_contains "$l3_design" "$agent_context_line"
-  require_contains "$l2_design" "### Completeness / Conflict Check"
-  require_contains "$l3_design" "### Completeness / Conflict Check"
 
   require_contains "$l2_tasks" "files:"
   require_contains "$l2_tasks" 'Follow `.workflow/RULES.md`.'

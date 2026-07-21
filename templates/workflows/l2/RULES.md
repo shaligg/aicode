@@ -35,6 +35,8 @@ L2 is the default workflow for normal feature work.
   before finalizing tasks.
 - Do not silently resolve conflicts or invent missing requirements. Record
   unresolved items as `TODO`.
+- Do not add a permanent check-report section to `design.md`; put unresolved
+  items into `Constraints / TODO` or `Open Questions`.
 
 ## Feature Preflight
 

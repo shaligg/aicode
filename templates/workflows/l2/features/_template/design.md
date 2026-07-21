@@ -50,13 +50,6 @@ Files (primary examples):
 - <business or technical constraint>
 - Unknown details must be marked as `TODO`.
 
-### Completeness / Conflict Check
-
-- Coverage: <confirm Raw Input is covered, or list omitted items>
-- Conflicts: <list contradictions, or "None known">
-- Ambiguity / TODO: <list unclear points that require confirmation>
-- Repository fit: <note incompatible assumptions, or "No blocker known">
-
 ## Overview
 
 <2-5 lines summary: goal, boundary, expected outcome>
