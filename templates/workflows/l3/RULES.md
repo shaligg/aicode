@@ -97,6 +97,16 @@ Workflow mode: L3 System Design.
   assess historical persisted data compatibility, migration, and risk.
 - Do not clean production or real user data unless explicitly authorized.
 
+## Numerical Configuration Ownership
+
+- Do not modify numerical-design-owned code or configuration, including
+  probability or weight tables, reward values, scoring parameters, and tuning
+  algorithms.
+- If numerical code or configuration is missing or incomplete, report the exact
+  omission and its impact only. Do not guess values, copy nearby configuration,
+  or implement the missing numerical change.
+- Leave the affected task pending for the numerical-design owner.
+
 ## Code Comments
 
 - Add comments for critical code paths, business rules, edge cases,

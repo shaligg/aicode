@@ -61,6 +61,7 @@ check_level_rules() {
   require_contains "$rules_file" "## Documentation Budget"
   require_contains "$rules_file" "## Code Search"
   require_contains "$rules_file" "## Data Compatibility"
+  require_contains "$rules_file" "## Numerical Configuration Ownership"
   require_contains "$rules_file" "## Code Comments"
   require_contains "$rules_file" "## Remote Safety"
 
@@ -89,6 +90,7 @@ check_l1_rules() {
   require_contains "$rules_file" "## Documentation Budget"
   require_contains "$rules_file" "## Code Search"
   require_contains "$rules_file" "## Data Compatibility"
+  require_contains "$rules_file" "## Numerical Configuration Ownership"
   require_contains "$rules_file" "## Code Comments"
   require_contains "$rules_file" "## Remote Safety"
 }
