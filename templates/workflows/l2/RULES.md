@@ -25,7 +25,8 @@ L2 is the default workflow for normal feature work.
 
 - Follow project architecture.
 - Keep changes small, simple, and readable.
-- Add tests when task requires tests or behavior changes.
+- Follow the L2 testing phase policy below; do not force one test file per
+  implementation task.
 
 ## Design Generation
 
@@ -65,11 +66,16 @@ L2 is the default workflow for normal feature work.
 
 ## Validation
 
-- Default: complete one run of task execution, then perform unified validation.
-- Unified validation includes applicable tests, static checks, and critical-path
-  self-check.
+- During core implementation tasks, run lightweight validation only: import
+  checks, syntax checks, and minimal invocation/smoke checks.
+- After core implementation is complete, create a unified unit-test task and add
+  tests around business behavior boundaries.
+- After the unified unit-test task is complete, run full regression.
+- High-risk logic is an exception: rewards, idempotency, data migration, and
+  similar critical behavior may receive focused tests immediately during
+  implementation.
 - If validation fails, stop and report failing checks.
-- Per-task validation is optional and used only if user explicitly requests it.
+- Do not require one test file per task.
 
 ## Documentation Budget
 

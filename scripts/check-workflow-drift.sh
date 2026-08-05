@@ -65,6 +65,18 @@ check_level_rules() {
   require_contains "$rules_file" "## Code Comments"
   require_contains "$rules_file" "## Remote Safety"
 
+  if [ "$level" = "l2" ]; then
+    require_contains "$rules_file" "lightweight validation only"
+    require_contains "$rules_file" "import"
+    require_contains "$rules_file" "syntax"
+    require_contains "$rules_file" "minimal invocation"
+    require_contains "$rules_file" "unified unit-test task"
+    require_contains "$rules_file" "business behavior boundaries"
+    require_contains "$rules_file" "full regression"
+    require_contains "$rules_file" "rewards, idempotency, data migration"
+    require_contains "$rules_file" "Do not require one test file per task."
+  fi
+
   while IFS= read -r forbidden; do
     if [ -n "$forbidden" ]; then
       forbid_contains "$rules_file" "$forbidden"
