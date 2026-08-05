@@ -75,6 +75,10 @@ check_level_rules() {
     require_contains "$rules_file" "full regression"
     require_contains "$rules_file" "rewards, idempotency, data migration"
     require_contains "$rules_file" "Do not require one test file per task."
+    require_contains "$rules_file" 'Keep `tasks.md` as the final executable plan'
+    require_contains "$rules_file" "do not append a new task for"
+    require_contains "$rules_file" "new scope, new business boundary, independent"
+    require_contains "$rules_file" "defects found after regression"
   fi
 
   while IFS= read -r forbidden; do

@@ -59,6 +59,10 @@ L2 is the default workflow for normal feature work.
 
 - By default, implement only the next unfinished task.
 - Complete one task per run, then stop.
+- Keep `tasks.md` as the final executable plan; do not append a new task for
+  every correction.
+- Append a new task only for new scope, new business boundary, independent
+  risk, or defects found after regression.
 - If the user explicitly requests "complete all tasks", implement tasks
   sequentially in order until all tasks are done or blocked.
 - In complete-all mode, update task checkboxes continuously.
