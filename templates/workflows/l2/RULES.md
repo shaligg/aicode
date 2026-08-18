@@ -32,6 +32,10 @@ L2 is the default workflow for normal feature work.
 
 - When generating or updating `design.md`, check the raw request against the
   structured requirements and design sections.
+- Keep the `Requirements` section as WHAT only: gameplay rules, constraints,
+  behavior-level acceptance criteria, and numerical field meanings. Put HOW in
+  design sections; do not put function names, code paths, storage fields, or
+  implementation formulas into `Requirements`.
 - Report omissions, contradictions, ambiguous points, and repository mismatches
   before finalizing tasks.
 - Do not silently resolve conflicts or invent missing requirements. Record

@@ -6,6 +6,10 @@
 
 ## Requirements
 
+Keep this section as WHAT only: gameplay rules, constraints, behavior-level
+acceptance criteria, and numerical field meanings. Put implementation details
+in the design sections below.
+
 ### Raw Input (Optional)
 
 Paste the original product/planning text here, even if it is rough or

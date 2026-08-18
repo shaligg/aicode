@@ -56,6 +56,8 @@ check_level_rules() {
   require_contains "$rules_file" "$expected_delta"
   require_contains "$rules_file" "## Feature Preflight"
   require_contains "$rules_file" "## Design Generation"
+  require_contains "$rules_file" "Keep the \`Requirements\` section as WHAT only"
+  require_contains "$rules_file" "do not put function names, code paths, storage fields"
   require_contains "$rules_file" "## Task Execution"
   require_contains "$rules_file" "## Validation"
   require_contains "$rules_file" "## Documentation Budget"
@@ -120,6 +122,8 @@ check_templates() {
 
   require_contains "$l2_design" "$agent_context_line"
   require_contains "$l3_design" "$agent_context_line"
+  require_contains "$l2_design" "Keep this section as WHAT only"
+  require_contains "$l3_design" "Keep this section as WHAT only"
 
   require_contains "$l2_tasks" "files:"
   require_contains "$l2_tasks" 'Follow `.workflow/RULES.md`.'
