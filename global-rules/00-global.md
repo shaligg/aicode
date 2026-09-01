@@ -1,6 +1,6 @@
 # Global AI Rules
 
-When working in a repository read documentation in this order:
+When `.workflow/` exists, read available documentation in this order:
 
 1. .workflow/RULES.md
 2. .workflow/docs/PRD.md
@@ -15,11 +15,11 @@ Boundary-first policy:
 - Prefer guardrails over adding new behavior.
 - Apply explicit prohibitions first, then optional enhancements.
 
-Rule vs skill:
+Rule vs playbook:
 
 - Rules define non-negotiable boundaries.
-- Skill docs define operational playbooks and prompt templates.
-- When rules and skills conflict, rules win.
+- Playbooks define operational steps and prompt templates.
+- When rules and playbooks conflict, rules win.
 
 Workflow initialization policy:
 
@@ -47,12 +47,12 @@ Command execution and verification policy:
   check output.
 - Do not provide post-init template on failure.
 
-wf-init operational details:
+wf-init playbook:
 
-- Detailed command resolution and marker verification steps live in:
-  - `methodology/skills/wf-init-skill.md`
-- Keep this boundary in rules:
-  - never replace `wf-init` with manual file writes.
+- Command resolution, marker verification, and next-input templates live in
+  `$AI_DEV_HOME/methodology/playbooks/wf-init.md`.
+- Never replace `wf-init` with manual file writes.
+- After successful initialization, provide the concise next-input template.
 
 Workflow auto-selection policy:
 
@@ -76,10 +76,3 @@ Feature document loading policy:
 - When triggered, read in this order:
   1. `.workflow/features/*/design.md`
   2. `.workflow/features/*/tasks.md`
-
-Post-init prompt templates:
-
-- Template generation details live in:
-  - `methodology/skills/post-init-template-skill.md`
-- Rule boundary:
-  - after successful init, provide concise next-step template immediately.

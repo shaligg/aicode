@@ -38,10 +38,10 @@ L2 is the default workflow for normal feature work.
   implementation formulas into `Requirements`.
 - Report omissions, contradictions, ambiguous points, and repository mismatches
   before finalizing tasks.
-- Do not silently resolve conflicts or invent missing requirements. Record
+- Do not silently resolve conflicts or invent missing requirements. Record only
   unresolved items as `TODO`.
-- Do not add a permanent check-report section to `design.md`; put unresolved
-  items into `Constraints / TODO` or `Open Questions`.
+- Put unresolved items into `Constraints` or `Open Questions`; keep `design.md`
+  as the current final plan.
 
 ## Feature Preflight
 
@@ -61,12 +61,13 @@ L2 is the default workflow for normal feature work.
 
 ## Task Execution
 
-- By default, implement only the next unfinished task.
+- By default, implement only the next unfinished task: a task is an
+  independently verifiable logical delivery unit, not a chat turn or patch
+  batch.
 - Complete one task per run, then stop.
-- Keep `tasks.md` as the final executable plan; do not append a new task for
-  every correction.
-- Append a new task only for new scope, new business boundary, independent
-  risk, or defects found after regression.
+- Keep `tasks.md` as the final executable plan without change history:
+  same-scope fixes and omissions revise the existing entry; append only for
+  independent scope, business/risk boundary, or post-delivery defects.
 - If the user explicitly requests "complete all tasks", implement tasks
   sequentially in order until all tasks are done or blocked.
 - In complete-all mode, update task checkboxes continuously.
@@ -76,8 +77,8 @@ L2 is the default workflow for normal feature work.
 
 - During core implementation tasks, run lightweight validation only: import
   checks, syntax checks, and minimal invocation/smoke checks.
-- After core implementation is complete, create a unified unit-test task and add
-  tests around business behavior boundaries.
+- After core implementation is complete, create or update one unified unit-test
+  task from the actual implementation, covering business behavior boundaries.
 - After the unified unit-test task is complete, run full regression.
 - High-risk logic is an exception: rewards, idempotency, data migration, and
   similar critical behavior may receive focused tests immediately during

@@ -156,7 +156,8 @@ Effective now. Re-plan from current state.
 - 在新设计中引用旧 Feature
 - 只为增量部分生成新任务
 
-旧 `tasks.md` 作为历史记录应保持不变。
+已交付 Feature 文档保持不变。未完成 Feature 内，直接更新 `design.md` 和
+`tasks.md`，使其描述当前最终计划。
 
 ---
 

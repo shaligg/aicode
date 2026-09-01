@@ -65,7 +65,7 @@ Raw requirements:
 1) 只实现下一个未完成任务
 2) 完成后勾选该任务并停止
 3) 不要实现多个任务
-4) 行为变化必须补测试
+4) 按 .workflow/RULES.md 的验证策略执行
 ```
 
 每轮执行完成后，重复同一条指令，直到任务清单全部完成。
@@ -76,7 +76,7 @@ Raw requirements:
 基于 .workflow/features/<id>-<feature>/design.md + .workflow/features/<id>-<feature>/tasks.md：
 请按顺序实现全部未完成任务，直到全部完成或遇阻断。
 每完成一个任务就更新 tasks.md 勾选状态。
-行为变化必须补测试；若测试失败或有阻断，立即停止并说明原因。
+按 `.workflow/RULES.md` 的验证策略执行；若测试失败或有阻断，立即停止并说明原因。
 ```
 
 ## 5. Claude 阶段（最终评审）

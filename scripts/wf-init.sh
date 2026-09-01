@@ -191,15 +191,13 @@ if [ "$(basename "$target_dir")" = ".workflow" ]; then
 Before implementation, read and follow:
 
 1. `.workflow/RULES.md`
+EOF
+    if [ "$level" != "l1" ]; then
+      cat >> "$project_agents_file" <<'EOF'
 2. `.workflow/docs/PRD.md`
 3. `.workflow/docs/ARCHITECTURE.md`
-
-Only when user explicitly triggers feature workflow execution,
-then read:
-
-4. `.workflow/features/*/design.md`
-5. `.workflow/features/*/tasks.md`
 EOF
+    fi
     project_agents_status="created ($project_agents_file)"
   fi
 fi

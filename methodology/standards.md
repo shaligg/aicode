@@ -156,7 +156,8 @@ Recommended approach:
 - reference prior feature in new design
 - generate new tasks for the delta only
 
-Always keep old `tasks.md` as immutable history.
+Keep delivered feature docs unchanged. During an unfinished feature, update
+`design.md` and `tasks.md` in place so they describe the current final plan.
 
 ---
 

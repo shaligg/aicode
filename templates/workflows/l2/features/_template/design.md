@@ -49,10 +49,10 @@ Files (primary examples):
 - <file-1>
 - <file-2>
 
-### Constraints / TODO
+### Constraints
 
 - <business or technical constraint>
-- Unknown details must be marked as `TODO`.
+- Unknown details go to `Open Questions`.
 
 ## Overview
 

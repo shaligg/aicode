@@ -41,7 +41,7 @@ Workflow mode: L3 System Design.
   implementation formulas into `Requirements`.
 - Report omissions, contradictions, ambiguous points, and repository mismatches
   before finalizing tasks.
-- Do not silently resolve conflicts or invent missing requirements. Record
+- Do not silently resolve conflicts or invent missing requirements. Record only
   unresolved items as `TODO`.
 - Do not add a permanent check-report section to `design.md`; put unresolved
   items into `Risks` or `Open Questions`.

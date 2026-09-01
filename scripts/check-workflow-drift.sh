@@ -77,10 +77,10 @@ check_level_rules() {
     require_contains "$rules_file" "full regression"
     require_contains "$rules_file" "rewards, idempotency, data migration"
     require_contains "$rules_file" "Do not require one test file per task."
-    require_contains "$rules_file" 'Keep `tasks.md` as the final executable plan'
-    require_contains "$rules_file" "do not append a new task for"
-    require_contains "$rules_file" "new scope, new business boundary, independent"
-    require_contains "$rules_file" "defects found after regression"
+    require_contains "$rules_file" 'Keep `tasks.md` as the final executable plan without change history'
+    require_contains "$rules_file" "not a chat turn or patch"
+    require_contains "$rules_file" "same-scope fixes and omissions"
+    require_contains "$rules_file" "post-delivery defects"
   fi
 
   while IFS= read -r forbidden; do
@@ -136,11 +136,9 @@ check_templates() {
 check_wf_init_contract() {
   local wf_init_file="$REPO_ROOT/scripts/wf-init.sh"
   require_contains "$wf_init_file" "Project AGENTS.md"
+  require_contains "$wf_init_file" 'if [ "$level" != "l1" ]; then'
   require_contains "$wf_init_file" ".workflow/docs/PRD.md"
   require_contains "$wf_init_file" ".workflow/docs/ARCHITECTURE.md"
-  require_contains "$wf_init_file" "Only when user explicitly triggers feature workflow execution"
-  require_contains "$wf_init_file" ".workflow/features/*/design.md"
-  require_contains "$wf_init_file" ".workflow/features/*/tasks.md"
 }
 
 check_wf_sync_rules_contract() {
